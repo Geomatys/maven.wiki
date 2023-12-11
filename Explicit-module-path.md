@@ -86,3 +86,15 @@ Not yet implemented in current prototype.
 ## processor
 JAR file to place on Javac `--processor-path` option.
 Not yet implemented in current prototype.
+
+
+# Changes in Maven API
+To support above types, new classes, methods and exceptions are added.
+An idea to keep in mind is that the class-path, module-path and patch-modules option
+need to be computed together, so having separated methods for computing them separately is not practical.
+
+* `DependencyPaths`: an interface for storing the class-path, module-path and patch-modules
+  of all dependencies of a project.
+* New methods in `MavenProject` returning `DependencyPaths` for different scopes.
+* `InvalidDependencyException`: base class of `DependencyResolutionRequiredException`,
+  because we can fail to compute the dependency paths for other reasons.

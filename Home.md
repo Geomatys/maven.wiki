@@ -8,6 +8,12 @@ Each part can be done independently of the others.
 * Module Source Hierarchy
 
 
+# Java 9+ dependencies
+The current prototype has some dependencies to Java 9 and later,
+because it needs to use `java.lang.module.ModuleDescriptor`.
+A future version of the prototype would use multi-version JAR files
+for allowing execution on Java 8 with no module information.
+
 # References
 
 * [Maven & Gradle module path bug](https://github.com/Geomatys/MavenModulepathBug)
