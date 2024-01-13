@@ -101,3 +101,7 @@ need to be computed together, so having separated methods for computing them sep
   For example, the compiler plugin may declare that it is interested in the class-path and module-path,
   but not in doclet and taglet paths. This information can resolve ambiguities when a dependency declares
   that it can be placed on many types of path.
+
+# Pull request
+* JIRA task: https://issues.apache.org/jira/browse/MNG-8015
+* GitHub PR: https://github.com/apache/maven/pull/1378
