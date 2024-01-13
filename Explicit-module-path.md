@@ -37,12 +37,12 @@ the algorithm examines the path to the dependency as below
   * **Module hierarchy:** Otherwise, if `module-info.class` files are found in sub-directories at a deep
     intentionally restricted to one level, then the dependency is modular.
   * There is no check for Module Source Hierarchy because the dependencies are assumed to be compiled code, not source.
-* Otherwise if the given path is a JAR file, then there is a choice:
+* Otherwise, if the given path is a JAR file, then there is a choice:
   * If a `module-info.class` file is found in the root directory or in a `META-INF/versions/{n}` subdirectory,
     the dependency is modular.
-  * Otherwise if an `Automatic-Module-Name` attribute is declared in the `META-INF/MANIFEST.MF` file,
+  * Otherwise, if an `Automatic-Module-Name` attribute is declared in the `META-INF/MANIFEST.MF` file,
     the dependency is modular.
-* Otherwise the dependency is considered non-modular.
+* Otherwise, the dependency is considered non-modular.
 
 ## classpath-jar
 JAR file to unconditionally place on the class-path.
@@ -71,7 +71,7 @@ one of them must be patching the other.
     of that specific module in a `--patch-module <module>=<path>` option.
   * For each module that exists in the test output but not in the main output,
     place the path to the test classes of that specific module on the module-path.
-* Otherwise if the main output is modular, unconditionally place the path
+* Otherwise, if the main output is modular, unconditionally place the path
   to the test classes in a single `--patch-module <module>=<path>` option.
 * Otherwise (no module), place the path to the test classes on the class-path.
 
@@ -89,12 +89,15 @@ Not yet implemented in current prototype.
 
 
 # Changes in Maven API
-To support above types, new classes, methods and exceptions are added.
+To support above types, new classes and methods are added.
 An idea to keep in mind is that the class-path, module-path and patch-modules option
 need to be computed together, so having separated methods for computing them separately is not practical.
 
-* `DependencyPaths`: an interface for storing the class-path, module-path and patch-modules
-  of all dependencies of a project.
-* New methods in `MavenProject` returning `DependencyPaths` for different scopes.
-* `InvalidDependencyException`: base class of `DependencyResolutionRequiredException`,
-  because we can fail to compute the dependency paths for other reasons.
+* `PathType`: an enumeration-like class for identifying where a dependency can be placed:
+  class-path, module-path, doclet-path, _etc._ A dependency may declare more than one type of path.
+  For example, a library may declare that the JAR file can work on both the class-path and the module-path.
+* New `getDispatchedPath()` method in `DependencyResolverResult` returning a map of paths for each path type.
+* New method in `DependencyResolverRequest` for specifying the types of path of interest.
+  For example, the compiler plugin may declare that it is interested in the class-path and module-path,
+  but not in doclet and taglet paths. This information can resolve ambiguities when a dependency declares
+  that it can be placed on many types of path.
