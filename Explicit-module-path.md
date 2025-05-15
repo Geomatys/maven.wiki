@@ -18,14 +18,10 @@ Each sub-section below describes one artifact type.
 ## jar
 JAR file that can be placed either on the class-path or on the module-path.
 The path (classes or modules) is chosen by Maven or by the plugin, possibly using heuristic rules.
-In Maven 3, the heuristic rule is to use the module-path if and only if:
+The heuristic rule inherited from Maven 3 is to use the module-path if and only if:
 
 * the dependency is modular,
 * and the project using the dependency is modular.
-
-Whether to use the same conditions unchanged in Maven 4 or not has not yet been decided.
-We may drop the last condition, which was the cause of problems demonstrated by above-cited test case.
-Or we can make the code more complex by checking whether applying the second condition would break the dependency.
 
 For deciding if a dependency is modular (i.e., for responding to the first condition),
 the algorithm examines the path to the dependency as below
@@ -60,7 +56,7 @@ JAR file containing test classes. If the main artifact is placed on the class-pa
 Otherwise, if the main artifact is placed on the module-path (`jar` or `modular-jar` types),
 then the test artifact will be added using `--patch-module` option.
 
-The rule are a more complex for the output test directory.
+The rules are more complex for the output test directory.
 In that case, the algorithm is as below.
 Those rules may seem arbitrary, but actually most of them are mandated by the compiler.
 For example, it is not legal to place two modules of the same name in the module-path:
@@ -75,6 +71,9 @@ one of them must be patching the other.
   to the test classes in a single `--patch-module <module>=<path>` option.
 * Otherwise (no module), place the path to the test classes on the class-path.
 
+## processor
+JAR file to place on Javac `--processor-path` option.
+
 ## doclet
 JAR file to place on Javadoc `-docletpath` option.
 Not yet implemented in current prototype.
@@ -83,20 +82,16 @@ Not yet implemented in current prototype.
 JAR file to place on Javadoc `-tagletpath` option.
 Not yet implemented in current prototype.
 
-## processor
-JAR file to place on Javac `--processor-path` option.
-Not yet implemented in current prototype.
-
 
 # Changes in Maven API
 To support above types, new classes and methods are added.
-An idea to keep in mind is that the class-path, module-path and patch-modules option
+An idea to keep in mind is that the class-path, module-path and patch-module options
 need to be computed together, so having separated methods for computing them separately is not practical.
 
 * `PathType`: an enumeration-like class for identifying where a dependency can be placed:
   class-path, module-path, doclet-path, _etc._ A dependency may declare more than one type of path.
   For example, a library may declare that the JAR file can work on both the class-path and the module-path.
-* New `getDispatchedPath()` method in `DependencyResolverResult` returning a map of paths for each path type.
+* New `getDispatchedPaths()` method in `DependencyResolverResult` returning a map of paths for each path type.
 * New method in `DependencyResolverRequest` for specifying the types of path of interest.
   For example, the compiler plugin may declare that it is interested in the class-path and module-path,
   but not in doclet and taglet paths. This information can resolve ambiguities when a dependency declares

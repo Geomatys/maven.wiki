@@ -1,4 +1,4 @@
-# Default directory in multi-modular project
+# Default directory in multi-modules project
 
 Maven 4 introduces a new way to describe the root directories of source code.
 The `<sourceDirectory>` element is deprecated and replaced by the following:
