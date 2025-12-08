@@ -172,3 +172,39 @@ src
       └─ org.module2
          └─ org/module2/*Test.properties
 ```
+
+### `src/${scope}/${module}/${lang}`
+This proposal is identical to the current well-known Maven default layout, with only `${module}` added in the middle.
+
+Example (25 lines):
+
+```
+ src
+├─ main
+│  ├─ org.module1
+│  │  ├─ java
+│  │  │  ├─ module-info.java
+│  │  │  └─ org/module1/*.java
+│  │  └─ resources
+│  │     └─ org/module1/*.properties
+│  ├─ org.module2
+│  │  ├─ java
+│  │  │  ├─ module-info.java
+│  │  │  └─ org/module2/*.java
+│  │  └─ resources
+│  │     └─ org/module2/*.properties
+└─ test
+   ├─ org.module1
+   │  ├─ java
+   │  │  └─ org/module1/*Test.java
+   │  └─ resources
+   │     └─ org/module1/*Test.properties
+   └─ org.module2
+      ├─ java
+      │  └─org/module2/*Test.java
+      └─ resources
+         └─ org/module2/*Test.properties
+```
+
+# Decision
+The layout committed in `maven.mdo` is `src/${module}/${scope}/${lang}` (the first alternative in this page).
